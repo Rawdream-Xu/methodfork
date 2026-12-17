@@ -1,0 +1,13 @@
+{
+  "name": "methodfork",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn expert advice into testable, source-linked decision methods.",
+  "license": "MIT",
+  "repository": "github:Rawdream-Xu/methodfork",
+  "homepage": "https://rawdream-xu.github.io/methodfork/",
+  "engines": {"node": ">=20"},
+  "main": "docs/core.js",
+  "bin": {"methodfork": "bin/methodfork.js"},
+  "scripts": {"test": "node --test", "mcp": "node bin/methodfork.js mcp", "cases": "node bench/run.js"}
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="416" viewBox="0 0 1160 416" role="img" aria-labelledby="t d">
+<title id="t">MethodFork · What should you test first?</title>
+<desc id="d">A simulated launch problem with three budget units. Test a short pitch first. Depending on its outcome, test setup or return visits. The adaptive plan gains 0.399 bits and the greedy plan 0.371 bits.</desc>
+<rect width="1160" height="416" fill="#152349" rx="22"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<g transform="translate(44 37)">
+<rect width="39" height="39" rx="10" fill="#315eff"/>
+<path d="M11 30V9m0 18c0-13 17-4 17-18m-5 3 5-5 5 5" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="11" cy="9" r="3.5" fill="#c5ff80"/><circle cx="11" cy="30" r="3.5" fill="#fff"/>
+<text x="52" y="28" fill="#fff" font-weight="700" font-size="27" letter-spacing="-1">MethodFork</text>
+</g><text x="1116" y="63" text-anchor="end" font-size="15" letter-spacing="2" fill="#C1CFF8">SIMULATION  /  3 BUDGET UNITS</text>
+<text x="44" y="128" font-family="Georgia,serif" font-size="43" fill="white">Few people use your project. <tspan font-style="italic" fill="#C9FCA1">What do you test first?</tspan></text>
+<g stroke="#8096db" stroke-width="2" fill="none"><path d="M337 240H397Q416 240 416 220V210Q416 195 435 195H512M397 240Q416 240 416 260V270Q416 285 435 285H512"/></g>
+<rect x="44" y="171" width="306" height="138" rx="14" fill="#294591"/>
+<g fill="#fff" font-weight="600"><text x="66" y="202" font-size="14" fill="#ccdafc" letter-spacing="1">FIRST TEST   ·   COST 1</text>
+<text x="66" y="244" font-size="23">Will a one-line pitch</text><text x="66" y="274" font-size="23">earn a trial?</text></g>
+<circle cx="416" cy="240" r="6" fill="#C9FCA1"/>
+<g fill="#C9FCA1" font-size="16" font-weight="700"><text x="451" y="186">YES</text><text x="455" y="276">NO</text></g>
+<g fill="#223763" stroke="#536b9c"><rect x="510" y="159" width="605" height="72" rx="11"/><rect x="510" y="249" width="605" height="72" rx="11"/></g>
+<g fill="#fff" font-size="22"><text x="532" y="202">Can new users finish setup alone?</text><text x="532" y="292">Do users come back after a guided trial?</text></g>
+<g fill="#C1CFF8" font-size="16" text-anchor="end"><text x="1095" y="201">COST 2</text><text x="1095" y="291">COST 2</text></g>
+<path d="M44 347H1116" stroke="#40547e"/>
+<text x="44" y="387" fill="#cedcff" font-size="19">Expected information gain<tspan dx="28" fill="#c8fba1" font-weight="bold">Adaptive 0.399 bits</tspan><tspan dx="26">Greedy 0.371 bits</tspan></text>
+<text x="1115" y="387" text-anchor="end" font-size="19" font-weight="600" fill="#fff">Try both outcomes ↗</text>
+</g></svg>

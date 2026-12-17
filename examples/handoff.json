@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "Try a cold handoff",
+  "author": "River Lee",
+  "work": "The handoff experiment",
+  "url": "",
+  "locator": "Fictional example · sentence 2",
+  "quote": "Check the handoff once with a teammate who has never seen the instructions.",
+  "rule": "A fresh reader can surface knowledge the writer takes for granted.",
+  "move": "Observe one handoff using the draft alone.",
+  "test": "Ask a new reader to explain the next action. Measure where they pause.",
+  "stop": "If the task depends on permissions the reader lacks, check access first.",
+  "checks": [
+    {
+      "ask": "Is there a willing reader new to the instructions?",
+      "verify": "Ask a colleague which version they have already seen.",
+      "fallback": "Make an inventory of assumed knowledge before inviting a new reader."
+    },
+    {
+      "ask": "Can they use an isolated copy?",
+      "verify": "Rehearse the handoff with a disposable example.",
+      "fallback": "Make a safe practice task first."
+    }
+  ]
+}

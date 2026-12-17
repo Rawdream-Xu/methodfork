@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>MethodFork — Turn expert advice into a decision you can test</title>
+<meta name="description" content="Borrow a method from a primary source, test assumptions and export a decision brief. Bilingual, local and open source.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="methods.js"></script><script defer src="evidence.js"></script><script defer src="app.js"></script>
+<script defer src="design.js"></script><script defer src="examples.js"></script><script defer src="lab.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">MethodFork</a>
+  <nav><button id="help" data-t="guide">Guide</button><button id="language">中文</button>
+  <a id="repo" href="https://github.com/Rawdream-Xu/methodfork" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <button class="solid" id="create"><span aria-hidden="true">＋</span> <span data-t="new">New method</span></button></nav>
+</header>
+<div class="modes"><button id="methodsPage">Methods</button><button id="labPage">Test planner</button></div>
+<main id="workspace">
+<div class="hero">
+  <div><h1><span data-t="h1">Borrow a method.</span> <em data-t="h2">Make it yours.</em></h1>
+  <p data-t="subtitle">Pick a source. Try it on a decision. Flip one assumption to see when the advice breaks.</p></div>
+  <svg class="branches" viewBox="0 0 177 96" fill="none" aria-hidden="true">
+    <path d="M6 48h55c32 0 18-37 53-37h47M61 48c32 0 18 37 53 37h47" stroke="#a2abba" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M6 48h155" stroke="currentColor" stroke-width="3"/><circle cx="9" cy="48" r="7" fill="#f8f8f5" stroke="currentColor" stroke-width="3"/>
+    <path d="M55 48l11-11 11 11-11 11z" fill="currentColor"/><circle cy="11" cx="165" r="6" stroke="#8591a5" stroke-width="2"/><circle cy="85" cx="165" r="6" stroke="#8591a5" stroke-width="2"/>
+    <path d="M151 36l14 12-14 12" stroke="currentColor" stroke-width="3"/>
+  </svg>
+</div>
+<section id="tabs" aria-label="Methods"></section>
+<div class="cols">
+  <section class="paper">
+    <div class="row"><h2 data-t="your">Your decision</h2><button id="reset" class="small" data-t="example">Load example</button></div>
+    <label class="sr" for="decision" data-t="your">Your decision</label>
+    <textarea id="decision" maxlength="640" rows="2" required></textarea>
+    <label class="sub" for="limit" data-t="constraint">Constraint</label><input id="limit" type="text" maxlength="420">
+    <div class="row tick"><h2 data-t="check">Check the fit</h2><span class="sub" data-t="live">Updates live</span></div>
+    <div id="checks"></div>
+    <button id="jump" type="button" class="solid"></button>
+    <div class="cite">
+      <div class="row"><span class="tag" data-t="source">Source</span><button id="edit" class="small" data-t="edit">Fork &amp; edit ↗</button></div>
+      <blockquote id="quote"></blockquote>
+      <div id="credit"></div><p id="rule"></p>
+    </div>
+  </section>
+  <section class="result">
+    <div id="verdict" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+    <div id="paths"></div>
+    <details id="protocol"><summary data-t="plan">Test &amp; stopping rule</summary><p id="test"></p><p id="stop"></p></details>
+    <div class="actions"><button id="copy" class="white" data-t="copy">Copy brief</button>
+    <button id="save" data-t="save">Save .md</button><button id="ask" data-t="ask">AI review prompt</button></div>
+    <div class="fine" data-t="local">Rules use your answers. Your text stays in this tab unless you share it.</div>
+  </section>
+</div>
+</main>
+<main id="lab" hidden>
+  <div class="hero"><div><h1 id="labHeading"></h1><p id="labIntro"></p></div></div>
+  <div class="presets"><button id="launchPreset"></button><button id="researchPreset"></button>
+    <button id="generate"></button><button id="loadDesign"></button><button id="exportDesign"></button></div>
+  <div class="labgrid">
+    <section class="paper">
+      <div class="row"><h2 id="modelTitle"></h2><span class="sub" id="fiction"></span></div>
+      <label for="labQuestion" id="labQuestionLabel" class="sr"></label>
+      <textarea id="labQuestion" rows="2" maxlength="640"></textarea>
+      <div id="matrix"></div>
+      <p id="matrixNote" class="soft"></p>
+      <div id="feedback" role="alert" class="warning"></div>
+    </section>
+    <section id="tree" class="result" aria-live="polite"></section>
+  </div>
+  <details id="modelInfo" class="paper"><summary></summary><div id="assumptions"></div></details>
+</main>
+<footer>
+<div><a href="https://github.com/Rawdream-Xu/methodfork" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="newGuide" data-t="guide">Guide</button><span data-t="opensource">Open source · MIT · Works offline</span></div>
+<div><button id="link" data-t="link">Copy example link</button><button id="download" data-t="json">Method JSON ↓</button><button id="import" data-t="import">Import JSON</button></div>
+</footer>
+</div>
+<dialog id="info"><div class="row"><h2 id="infoTitle"></h2><button class="close" aria-label="Close">×</button></div><div id="infoBody"></div></dialog>
+<dialog id="builder">
+  <div class="row"><h2 id="builderTitle" data-t="make">Build a method</h2><button class="close" aria-label="Close">×</button></div>
+  <p class="soft" data-t="about">Start with a source you can use. Prepare a prompt for your AI or edit the fields yourself.</p>
+  <details class="records"><summary data-t="record">Use Zotero or a document JSON</summary>
+    <p class="soft" data-t="recordHelp"></p>
+    <label for="documentJSON" data-t="recordLabel"></label><textarea id="documentJSON" rows="3" maxlength="450000"></textarea>
+    <label for="snippet" data-t="quote"></label><textarea id="snippet" rows="2" maxlength="360"></textarea>
+    <label for="where" data-t="locator"></label><input id="where" maxlength="150">
+    <div class="tools"><button id="capture" data-t="cite"></button></div>
+    <p id="captureMessage" role="status" class="warning"></p>
+  </details>
+  <label for="material" data-t="material">Source text for quote matching (local, optional)</label>
+  <textarea id="material" rows="4" maxlength="250000"></textarea>
+  <div class="tools"><button id="distill" class="blue" data-t="distill">Copy extraction prompt</button><button id="openJSON" data-t="paste">Paste or load JSON</button><button id="blank" data-t="blank">Clear form</button></div>
+  <p class="soft note" data-t="materialHint">The prompt excludes your source. Only share material you have permission to use.</p>
+  <div id="pasteBox" hidden>
+    <input type="file" id="file" accept=".json,application/json" aria-label="JSON">
+    <label for="raw" data-t="response">Method JSON</label><textarea id="raw" spellcheck="false" maxlength="36000" rows="4"></textarea>
+    <button id="parse" data-t="load">Fill in the form</button><p class="warning" id="badJSON" role="alert"></p>
+  </div>
+  <form id="editor">
+    <div id="fields"></div>
+    <div class="row tick"><h3 data-t="requires">Required conditions</h3><button id="addCheck" class="small" type="button" data-t="add">＋ Add condition</button></div>
+    <div id="editorChecks"></div>
+    <div class="sticky"><div class="warning" id="validation" role="alert"></div><div class="tools">
+    <button type="submit" class="solid" data-t="run">Test my method</button><button id="saveCard" type="button" data-t="saveJson">Save JSON</button></div></div>
+  </form>
+</dialog>
+<dialog id="planJSON"><div class="row"><h2 id="jsonHeading"></h2><button class="close" aria-label="Close">×</button></div><p id="jsonTip" class="soft"></p>
+<textarea id="designText" rows="14" maxlength="24000" aria-label="Plan JSON" spellcheck="false"></textarea><div class="tools"><button id="acceptDesign" class="solid"></button><button id="copyDesign"></button></div>
+<p id="loadError" class="warning" role="alert"></p></dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>Enable JavaScript to run MethodFork locally.</noscript>
+</body></html>

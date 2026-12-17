@@ -1,0 +1,4 @@
+interface:
+  display_name: "MethodFork"
+  short_description: "Turn a sourced idea into a testable decision method"
+  default_prompt: "Use $methodfork to extract a method from this source and test it against my decision."
