@@ -1,10 +1,20 @@
 # MethodFork
 
-**从专家原文中提炼一个可检验的方法。换个条件，看看建议何时失效。**
+**说说你遇到的现象，借用一篇论文的思路，找到下一步可以做的比较。**
 
-[**打开中文演示**](https://rawdream-xu.github.io/methodfork/#zh/lab) · [方法库](https://rawdream-xu.github.io/methodfork/#zh/manual) · [English](README.md) · [下载离线版](https://github.com/Rawdream-Xu/methodfork/releases/latest)
+[**打开中文演示**](https://rawdream-xu.github.io/methodfork/#zh/start) · [方法库](https://rawdream-xu.github.io/methodfork/#zh/manual) · [English](README.md) · [下载离线版](https://github.com/Rawdream-Xu/methodfork/releases/latest)
 
-## 用 30 秒试一次
+## 不知道怎么提问也能开始
+
+点「两个方法结果相反」，看看别的研究者遇到这个问题时做了什么。也可以粘贴自己的摘要，选择一句原文，换个角度再试。可以选「用大白话」「带我做一遍」或「看研究设计」，无需填写学历。
+
+1. **找反例**。用导入的摘要寻找值得复读的句子，也可以填入各组差值，查看反向、为零和缺测的结果。
+2. **回看研究方向**。先隐藏后期论文，按早期题名猜一个方向，再揭晓猜中和漏掉的文章。证据不足会放弃判断。
+3. **记录想法的变化**。每次保留改动原因、依据和下一步。离开网页前导出 JSON，下次可在首页重新导入。
+
+网页用四篇示范研究与中英文词表在本地运行，可以读取 Zotero 导出的 CSL JSON。页面不会主动联网查文献，也无法还原专家的私人想法。可通过 [MCP 接口](CONNECTORS.md) 把授权的材料交给你选择的助手深入阅读。参见[方法和局限](RESEARCH.md)。
+
+## 更多工具 · 用 30 秒试试验证规划
 
 假设一个开源项目用的人很少。你有 3 个单位的预算，想区分曝光不足、上手困难和需求较弱。
 
@@ -35,7 +45,7 @@ node bin/methodfork.js plan launch --lang zh
 node bin/methodfork.js mcp
 ```
 
-最后一条命令通过标准输入输出等待 MCP 客户端。详见[八个工具与数据接口](CONNECTORS.md)和[可独立使用的 Agent Skill](skills/methodfork/SKILL.md)。
+最后一条命令通过标准输入输出等待 MCP 客户端。详见[13 个工具与数据接口](CONNECTORS.md)和[可独立使用的 Agent Skill](skills/methodfork/SKILL.md)。
 
 ## 能力边界
 

@@ -2,6 +2,7 @@
 'use strict';
 const {createInterface}=require('node:readline');
 const e=require('../docs/core.js');
+const research=require('../docs/research.js');
 const lib=require('../docs/methods.js');
 const {capture}=require('../docs/evidence.js');
 const {version}=require('../package.json');
@@ -29,6 +30,18 @@ function tool(name,description,properties,required,run){
     return run(args);
   });
 }
+const papers={type:'array',items:object,description:'Papers with unique id, title, year, doi, experts (array of profile IDs), text or abstractNote and optional locator. Supply only authorised material.'};
+const study={papers,expert:text,cutoff:{type:'number'}};
+tool('paper_to_project','Use a rough topic or no question. Optionally pass one paper with text. Extract cue sentences, suggest a sourced precedent, comparison and a falsifier. The precedent and transfer are separate from the supplied text.',
+  {lang,topic:text,level:{...text,enum:['plain','practice','technical']},route:{...text,enum:['auto','choices','mix','location','measure']},paper:object,anchor:{type:'number',description:'Optional start offset from bridge.sentences'},focus:text,outcome:text},[],research.distill);
+tool('find_counterevidence','Screen supplied abstracts for candidate caveats and check numeric counterexamples. Each comparison has label, expected (positive or negative), results [{id,value}] with null for missing. Check original context.',
+  {claim:text,papers,terms:{type:'array',items:text},comparisons:{type:'array',items:object},limit:{type:'number'}},['claim'],research.challenge);
+tool('forecast_route','Use title motifs through cutoff inclusive. Abstain on ties or fewer than two supporting titles. Save output before inspecting later years.',
+  study,['papers','cutoff'],research.predict);
+tool('replay_route','Reveal later title matches against the same frozen rule. Supplies a descriptive other-paper base rate when a profile is specified. No claims about personal intent.',
+  study,['papers','cutoff'],research.replay);
+tool('evolve_idea','Validate a history array. Optionally append an entry with at (ISO date), status (proposed first, then revised, challenged, parked, rejected or tested), idea, reason, evidence and test. Save returned history locally in the host.',
+  {history:{type:'array',items:object},entry:object},[],research.journal);
 tool('list_methods','List built-in decision methods.',{lang},[],({lang='en'})=>Object.entries(lib).map(
   ([id,m])=>({id,title:m[lang].card.title,author:m[lang].card.author,rule:m[lang].card.rule})));
 tool('get_method','Read a built-in method, source, required checks and a fictitious example.',

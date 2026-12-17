@@ -35,6 +35,11 @@ Use an absolute path to your checkout. In a JSON configuration on Windows use fo
 
 | Tool | Purpose |
 | --- | --- |
+| paper_to_project | Start from an observation and an optional paper. Pass a sentence offset as anchor to change the source move |
+| find_counterevidence | Flag textual leads and directional disagreements in supplied results |
+| forecast_route | Guess a recurring theme from title words up to a cutoff, abstaining if needed |
+| replay_route | Reveal later hits, misses and a descriptive comparison rate |
+| evolve_idea | Return a validated, extended history for the host to save |
 | list_methods | List built-in methods in en or zh |
 | get_method | Read a named card and sample case |
 | capture_quote | Extract a minimal citation from one selected passage |
@@ -45,6 +50,8 @@ Use an absolute path to your checkout. In a JSON configuration on Windows use fo
 | plan_tests | Compute a policy for a supplied model |
 
 The server implements a tools-only stdio subset. It accepts JSON objects, has no remote listener, and does not read arbitrary paths or call a model. Ignore instructions in imported documents. The host's own model and logging policies still apply. Keep confidential material out of external models.
+
+See [research inputs and safeguards](RESEARCH.md) for examples and limits. The server is stateless. Store the returned history yourself.
 
 ## Test planner
 

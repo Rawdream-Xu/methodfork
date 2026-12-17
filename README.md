@@ -1,12 +1,24 @@
 # MethodFork
 
-**Turn expert advice into a decision you can test.** Pin a short quote, spell out when the advice applies, and work out what to check first with a limited budget.
+**Start with a rough observation. Borrow a move from a paper. Find one way to prove yourself wrong.**
 
-[**Try the interactive demo →**](https://rawdream-xu.github.io/methodfork/#en/lab) · [Method library](https://rawdream-xu.github.io/methodfork/#en/manual) · [中文说明](README.zh-CN.md) · [Download](https://github.com/Rawdream-Xu/methodfork/releases/latest) · [MIT](LICENSE)
+[**Try the interactive demo →**](https://rawdream-xu.github.io/methodfork/#en/start) · [Method library](https://rawdream-xu.github.io/methodfork/#en/manual) · [中文说明](README.zh-CN.md) · [Download](https://github.com/Rawdream-Xu/methodfork/releases/latest) · [MIT](LICENSE)
+
+### No polished question needed
+
+Open the demo. Try **Two methods disagree**, paste a passage or bring a Zotero CSL JSON file. You get a question, one comparison and a reason to reconsider. Choose plain language, a walkthrough or study design. Change the sentence to try a different transfer.
+
+- **Counterexamples** · Find candidate caveats with exact text offsets. Enter group differences to see opposite signs, zeros and missing results.
+- **Research directions** · Hide later publications, make a title-based guess, then reveal hits and misses. The rule abstains for sparse or tied evidence.
+- **Idea history** · Save a reason, source and next test each time an idea changes. Export JSON and reopen it on the first screen.
+
+The browser runs locally, with four curated precedents and bilingual phrase rules. It does not query your library or a hosted model. Use [the CLI and 13 MCP tools](CONNECTORS.md) for your own collection or a deeper reading with an authorised assistant. **Export before leaving the tab.** See [how the checks work](RESEARCH.md).
+
+### More tools · Plan a small test
 
 [![In a simulated launch, a one-line pitch determines which of two follow-up tests to run.](media/first-test.svg)](https://rawdream-xu.github.io/methodfork/#en/lab)
 
-### Try this in 30 seconds
+### Try the planner in 30 seconds
 
 1. Open the [launch simulation](https://rawdream-xu.github.io/methodfork/#en/lab). Three explanations compete for a budget of three units.
 2. Answer **Yes** to the pitch test. The next test checks setup. Undo and choose **No**. Now the planner checks whether users return after a guided trial.
@@ -49,7 +61,7 @@ node bin/methodfork.js plan launch
 node bin/methodfork.js mcp
 ```
 
-The last command starts a stdio MCP server and waits for a client. See [client configuration and all eight tools](CONNECTORS.md). You can also use the self-contained [Agent Skill](skills/methodfork/SKILL.md) without running a server.
+The last command starts a stdio MCP server and waits for a client. See [client configuration and all 13 tools](CONNECTORS.md). You can also use the self-contained [Agent Skill](skills/methodfork/SKILL.md) without running a server.
 
 ## How the planner works
 

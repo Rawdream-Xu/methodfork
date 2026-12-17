@@ -17,6 +17,7 @@ const help = [
   '  scenario <launch|research> [--lang zh]',
   '  plan <launch|research|plan.json|-> [--lang zh]',
   '  plan-prompt [--decision "..."] [--lang zh]',
+  '  research <input.json|->   action = distill | challenge | predict | replay | journal',
   '  mcp',
   'Examples use manual, doors, rival or slice. Use - for a single JSON stdin record.'
 ].join('\n');
@@ -38,6 +39,7 @@ function main() {
   const lang=v.lang??'en';
   if (!['en','zh'].includes(lang)) throw Error('Use --lang en or zh.');
   if (cmd==='mcp') return require('./mcp.js').serve();
+  if (cmd==='research') return print(require('../docs/research.js').run(JSON.parse(read(id))));
   if (cmd==='list') return print(Object.entries(library).map(([id,m])=>({id,title:m[lang].card.title,author:m[lang].card.author})));
   if (cmd==='distill') return print(engine.distill(lang));
   const design=require('../docs/design.js'), examples=require('../docs/examples.js');

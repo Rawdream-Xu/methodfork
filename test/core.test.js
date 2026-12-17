@@ -108,7 +108,7 @@ test('MCP handshake, read-only tools and bad arguments',()=>{
     input:messages.map(o=>JSON.stringify({jsonrpc:'2.0',...o})).join('\n')+'\n'});
   assert.equal(r.status,0);
   const rows=r.stdout.trim().split('\n').map(s=>JSON.parse(s));
-  assert.equal(rows[1].result.tools.length,8);
+  assert.equal(rows[1].result.tools.length,13);
   assert.ok(rows[1].result.tools.every(x=>x.annotations.readOnlyHint));
   assert.equal(JSON.parse(rows[2].result.content[0].text).first,0);
   assert.equal(rows[3].result.isError,true);

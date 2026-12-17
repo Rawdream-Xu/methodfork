@@ -1,0 +1,35 @@
+{
+  "action": "challenge",
+  "claim": "Confidence predicts learning",
+  "terms": [
+    "confidence",
+    "learning"
+  ],
+  "papers": [
+    {
+      "id": "teaching-1",
+      "title": "Fictional training example",
+      "text": "Confidence was not associated with learning on an independent test."
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "Fictional differences",
+      "expected": "positive",
+      "results": [
+        {
+          "id": "A",
+          "value": 1
+        },
+        {
+          "id": "B",
+          "value": -2
+        },
+        {
+          "id": "C",
+          "value": null
+        }
+      ]
+    }
+  ]
+}

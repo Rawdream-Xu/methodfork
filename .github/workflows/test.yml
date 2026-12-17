@@ -11,6 +11,6 @@ jobs:
         with:
           persist-credentials: false
       - run: node --version
-      - run: node --check docs/app.js && node --check docs/lab.js
+      - run: node --check docs/app.js && node --check docs/lab.js && node --check docs/guide.js && node --check docs/research.js
       - run: node --test
       - run: node bench/run.js
